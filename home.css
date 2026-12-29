@@ -1,0 +1,185 @@
+#homeLink {
+  margin-bottom: 6px;
+}
+.welcome {
+  padding-top: 30px;
+}
+.introAI {
+  display: grid;
+  grid-template-columns: 58% 42%;
+  align-items: center;
+  color: #fff;
+  background: radial-gradient(
+    ellipse at 82% 55%,
+    #126658,
+    #063f35 42%,
+    #092f29
+  );
+  padding: 4% 1% 4% 5%;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.introAI svg {
+  width: 100%;
+  transform: scale(1.1);
+}
+.introAI h5,
+.introAI small {
+  color: #a7e9cc;
+}
+.introAI h1 {
+  font-size: clamp(42px, 5vw, 76px);
+}
+.introAI p {
+  color: #d5ede6;
+  font-weight: 500;
+  font-size: 16px;
+}
+.welcome a {
+  font-size: 14px;
+  color: var(--green);
+  font-weight: 800;
+  text-decoration: none;
+}
+.welcome a:hover {
+  text-decoration: underline;
+}
+.actions,
+.finish {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.actions button {
+  width: auto;
+  background: #aaf1cd;
+  color: #10382a;
+  padding: 13px 18px;
+}
+.actions a {
+  color: white;
+}
+.introAI small {
+  display: block;
+  margin-top: 12px;
+}
+.guide {
+  margin: 42px 0;
+  scroll-margin: 20px;
+}
+.guide h5 {
+  color: var(--green);
+}
+.guide h2 {
+  font-size: clamp(24px, 2.1vw, 34px);
+  letter-spacing: -0.04em;
+}
+.concepts,
+.cases {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 18px;
+}
+.choices {
+  display: grid;
+  gap: 5px;
+}
+.choices button {
+  justify-content: space-between;
+  text-align: left;
+  border: 1px solid var(--border);
+}
+.choices span {
+  font-size: 20px;
+}
+.choices button[aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--green);
+  border-color: var(--green);
+}
+.choices button:nth-child(2) {
+  margin-left: 14px;
+}
+.choices button:nth-child(3) {
+  margin-left: 28px;
+}
+.detail,
+.cases > div {
+  background: var(--card);
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.welcome h3 {
+  margin: 0;
+  font-size: 20px;
+}
+.cases {
+  grid-template-columns: repeat(3, 1fr);
+}
+.cases > div {
+  display: flex;
+  flex-direction: column;
+}
+.cases a {
+  margin-top: auto;
+}
+.finish {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  justify-content: space-between;
+}
+@media (max-width: 1050px) {
+  .cases {
+    grid-template-columns: 1fr;
+  }
+  .concepts {
+    grid-template-columns: 38% 1fr;
+  }
+}
+@media (max-width: 680px) {
+  .welcome {
+    padding-top: 16px;
+  }
+  .concepts,
+  .introAI {
+    display: block;
+  }
+  .introAI {
+    position: relative;
+    padding: 28px 20px;
+  }
+  .introAI svg {
+    position: absolute;
+    width: 34%;
+    right: -2%;
+    top: 10px;
+  }
+  .introAI h5 {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  .introAI h1 {
+    font-size: 36px;
+  }
+  .actions {
+    gap: 12px;
+  }
+  .actions button,
+  .actions a {
+    font-size: 13px;
+  }
+  .actions button {
+    padding: 10px;
+  }
+  .detail {
+    margin-top: 12px;
+  }
+  .guide {
+    margin: 30px 0;
+  }
+  .choices button {
+    padding: 6px 12px;
+  }
+}

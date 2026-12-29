@@ -1,3 +1,4 @@
+import { home } from "./home.js";
 import "katex/dist/katex.min.css";
 import { equation } from "./equations.js";
 import { practice } from "./practice.js";
@@ -90,17 +91,19 @@ function sidebar() {
     `<div class="brand">${icon("layers")}Strata<button class="close" aria-label="Close navigation">${icon("x")}</button></div>
 <div class="course">${icon("graduation-cap")} MSc Artificial Intelligence</div><h3>Applied Machine Learning</h3>
 <div class="row"><small>Course progress</small><b>${done.size} / ${lessons.length}</b></div><progress value="${done.size}" max="${lessons.length}"></progress>
+<button id="homeLink" class="${current.group === "Home" ? "active" : ""}">${icon("layers")} Home</button>
 <button id="terms">${icon("book-marked")} Technical glossary</button>
-<div class="curriculum">${lessons.map((l, i) => `${lessons[i - 1]?.group === l.group ? "" : "<h5>" + l.group + " · " + { L1: "Foundations", L2: "Evaluation", L3: "Classical models", "L4–5": "Regression", L6: "Clustering", L7: "Hierarchy", L8: "Neural networks", L9: "Transformers" }[l.group] + "</h5>"}<button class="lesson ${l === current ? "active" : ""}" data-id="${l.id}"><span>${done.has(l.id) ? icon("check") : String(i + 1).padStart(2, "0")}</span>${l.title}</button>`).join("")}</div>`;
+<div class="curriculum">${lessons.map((l, i) => `${lessons[i - 1]?.group === l.group ? "" : "<h5>" + l.group + " Â· " + { L1: "Foundations", L2: "Evaluation", L3: "Classical models", "L4â€“5": "Regression", L6: "Clustering", L7: "Hierarchy", L8: "Neural networks", L9: "Transformers" }[l.group] + "</h5>"}<button class="lesson ${l === current ? "active" : ""}" data-id="${l.id}"><span>${done.has(l.id) ? icon("check") : String(i + 1).padStart(2, "0")}</span>${l.title}</button>`).join("")}</div>`;
   $(".active").scrollIntoView({ block: "nearest" });
   $(".close").onclick = () => document.body.classList.remove("open");
+  $("#homeLink").onclick = () => navigate("home");
   $("#terms").onclick = () => search(true);
   document
     .querySelectorAll("[data-id]")
     .forEach((el) => (el.onclick = () => navigate(el.dataset.id)));
 }
 function search(glossary = false) {
-  dialog.innerHTML = `<div class="row"><h3>${glossary ? "Technical glossary" : "Search academy"}</h3><button aria-label="Close">${icon("x")}</button></div><input type="search" placeholder="Search ${glossary ? "terms" : "lessons and terms"}…" aria-label="Search"><article></article>`;
+  dialog.innerHTML = `<div class="row"><h3>${glossary ? "Technical glossary" : "Search academy"}</h3><button aria-label="Close">${icon("x")}</button></div><input type="search" placeholder="Search ${glossary ? "terms" : "lessons and terms"}â€¦" aria-label="Search"><article></article>`;
   $("dialog button").onclick = () => dialog.close();
   let field = $("dialog input");
   field.oninput = () => {
@@ -132,7 +135,7 @@ function search(glossary = false) {
 }
 function header() {
   $("header").innerHTML =
-    `<button id="menu" aria-label="Toggle navigation">${icon("panel-left")}</button><span>Applied Machine Learning</span>${icon("chevron-right")}<b>${current.group}</b><button id="search">${icon("search")} Search <kbd>⌘ K</kbd></button><button id="theme" aria-label="Toggle theme">${icon(document.body.classList.contains("dark") ? "sun" : "moon")}</button>`;
+    `<button id="menu" aria-label="Toggle navigation">${icon("panel-left")}</button><span>Applied Machine Learning</span>${icon("chevron-right")}<b>${current.group}</b><button id="search">${icon("search")} Search <kbd>âŒ˜ K</kbd></button><button id="theme" aria-label="Toggle theme">${icon(document.body.classList.contains("dark") ? "sun" : "moon")}</button>`;
   $("#menu").onclick = () =>
     document.body.classList.toggle(
       matchMedia("(max-width: 850px)").matches ? "open" : "collapsed",
@@ -148,19 +151,29 @@ function header() {
 }
 function render() {
   let [id, t] = location.hash.slice(1).split("/");
+  if (!id || id === "home") {
+    current = { group: "Home" };
+    document.title = "What is AI? Â· Strata";
+    sidebar();
+    header();
+    home($("main"), lessons);
+    icons();
+    scrollTo(0, 0);
+    return;
+  }
   current =
     lessons.find((l) => l.id === (id || localStorage.lastLesson)) || lessons[0];
   tab = tabs[+t] ? +t : 0;
   let l = current,
     i = lessons.indexOf(l);
   localStorage.lastLesson = l.id;
-  document.title = l.title + " · Strata";
+  document.title = l.title + " Â· Strata";
   sidebar();
   header();
   $("main").innerHTML =
-    `<div class="hero">${mesh()}<h5>Lesson ${String(i + 1).padStart(2, "0")}　 /　 ${l.source}</h5><h1>${l.title}</h1><p>${l.intro}</p></div>
+    `<div class="hero">${mesh()}<h5>Lesson ${String(i + 1).padStart(2, "0")}ã€€ /ã€€ ${l.source}</h5><h1>${l.title}</h1><p>${l.intro}</p></div>
 <nav>${tabs.map((name, j) => `<button class="${j === tab ? "selected" : ""}">${icon(["book-open", "sigma", "code-xml", "circle-help"][j])}${name}</button>`).join("")}</nav>
-<div class="panel"></div><details id="notes"><summary>My study notes</summary><textarea aria-label="Study notes" placeholder="Write a question or explain the idea in your own words…"></textarea><small>Saved automatically in this browser</small></details><footer><button class="primary" id="next">${tab < 3 ? "Continue to " + tabs[tab + 1] : i === lessons.length - 1 ? "Back to first lesson" : "Next lesson"} ${icon("chevron-right")}</button></footer>`;
+<div class="panel"></div><details id="notes"><summary>My study notes</summary><textarea aria-label="Study notes" placeholder="Write a question or explain the idea in your own wordsâ€¦"></textarea><small>Saved automatically in this browser</small></details><footer><button class="primary" id="next">${tab < 3 ? "Continue to " + tabs[tab + 1] : i === lessons.length - 1 ? "Back to first lesson" : "Next lesson"} ${icon("chevron-right")}</button></footer>`;
   document
     .querySelectorAll("nav button")
     .forEach((el, j) => (el.onclick = () => navigate(l.id, j)));
@@ -173,7 +186,7 @@ function render() {
   note.value = localStorage["note-" + l.id] || "";
   note.oninput = () => (localStorage["note-" + l.id] = note.value);
   if (!tab) {
-    panel.innerHTML = `<div class="reading"><h5>Lecture summary · ${l.source}</h5><p>${l.summary.split("\n")[0]}</p><details><summary>Read the full explanation</summary>${l.summary
+    panel.innerHTML = `<div class="reading"><h5>Lecture summary Â· ${l.source}</h5><p>${l.summary.split("\n")[0]}</p><details><summary>Read the full explanation</summary>${l.summary
       .split("\n")
       .slice(1)
       .map((t) => "<p>" + t + "</p>")
@@ -225,7 +238,7 @@ function render() {
       "afterbegin",
       "<h5>Supplementary " +
         ["", "worked steps", "implementation", "knowledge check"][tab] +
-        " · " +
+        " Â· " +
         l.source +
         "</h5>",
     );

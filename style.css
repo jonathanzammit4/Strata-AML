@@ -1,0 +1,639 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  --bg: #fafbf9;
+  --side: #f1f5f1;
+  --card: white;
+  --ink: #172e29;
+  --muted: #586965;
+  --border: #dfe6e2;
+  --green: #08775c;
+  --soft: #def1e8;
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font:
+    500 15px "Manrope Variable",
+    sans-serif;
+}
+.dark {
+  color-scheme: dark;
+  --bg: #111917;
+  --side: #16221f;
+  --card: #1b2926;
+  --ink: #effaf7;
+  --muted: #aec1bb;
+  --border: #354740;
+  --green: #64dcb2;
+  --soft: #23463b;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button,
+.row,
+header,
+nav,
+h2,
+.course,
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+button {
+  border: 0;
+  background: transparent;
+  padding: 10px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+}
+button:hover,
+.answer:focus {
+  background: var(--soft);
+  color: var(--green);
+}
+button:disabled {
+  opacity: 0.5;
+}
+.lucide {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.8;
+}
+aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 278px;
+  padding: 0 20px 30px;
+  background: var(--side);
+  border-right: 1px solid var(--border);
+  overflow: auto;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+}
+.brand {
+  font-size: 27px;
+  font-weight: 850;
+  letter-spacing: -1.3px;
+  min-height: 77px;
+  margin-bottom: 32px;
+}
+.brand > .lucide {
+  background: #08775c;
+  color: white;
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  border-radius: 11px;
+}
+.course,
+small,
+.note {
+  font-size: 12px;
+  color: var(--muted);
+}
+.course {
+  gap: 6px;
+}
+h3 {
+  font-size: 17px;
+  margin: 6px 0 23px;
+  letter-spacing: -0.55px;
+}
+.row {
+  justify-content: space-between;
+  font-size: 13px;
+}
+progress {
+  width: 100%;
+  height: 6px;
+  min-height: 6px;
+  accent-color: var(--green);
+  margin: 10px 0 40px;
+  border: 0;
+  border-radius: 5px;
+  overflow: hidden;
+}
+progress::-webkit-progress-bar {
+  background: var(--border);
+}
+progress::-webkit-progress-value {
+  background: var(--green);
+}
+h5 {
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  font-size: 11px;
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-weight: 800;
+}
+.lesson {
+  padding: 13px 10px;
+  margin-bottom: 4px;
+  text-align: left;
+  color: var(--muted);
+}
+.lesson span {
+  font-size: 12px;
+  font-weight: 750;
+  width: 22px;
+  display: flex;
+}
+.active {
+  color: var(--green);
+  background: var(--soft);
+  font-weight: 800;
+}
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  width: 100%;
+  margin: 20px auto;
+}
+.note {
+  margin-top: auto;
+  padding: 40px 10px 0;
+  line-height: 1.8;
+}
+#shell {
+  margin-left: 278px;
+}
+header {
+  height: 70px;
+  border-bottom: 1px solid var(--border);
+  padding: 0 3%;
+  font-size: 13px;
+  color: var(--muted);
+  background: var(--card);
+}
+header b {
+  color: var(--ink);
+}
+#search {
+  margin-left: auto;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  padding: 8px 11px;
+}
+kbd {
+  margin-left: 55px;
+  font: 12px inherit;
+}
+main {
+  width: 90%;
+  max-width: 1120px;
+  margin: auto;
+  padding-bottom: 60px;
+}
+.hero {
+  position: relative;
+  padding: 45px 0 34px;
+  isolation: isolate;
+}
+.mesh {
+  width: 36%;
+  max-height: 100%;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: -1;
+  stroke: var(--green);
+  fill: none;
+  stroke-width: 0.7;
+  opacity: 0.78;
+  mask-image: linear-gradient(
+    100deg,
+    transparent,
+    #000 38%,
+    #000 85%,
+    transparent
+  );
+}
+.hero h5 {
+  color: var(--green);
+}
+h1 {
+  font-size: clamp(34px, 3.8vw, 60px);
+  letter-spacing: -0.055em;
+  line-height: 1.12;
+  margin: 0 0 14px;
+}
+p {
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 10px 0 18px;
+}
+.hero p {
+  font-size: 17px;
+  width: 62%;
+  max-width: 570px;
+  margin: 0;
+}
+nav {
+  border-bottom: 1px solid var(--border);
+  gap: 30px;
+  margin-bottom: 26px;
+}
+nav button {
+  padding: 14px 3px;
+  border-radius: 0;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+}
+.selected {
+  border-color: var(--green);
+  color: var(--green);
+}
+.card,
+dialog {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 26px 30px;
+  box-shadow: 0 5px 16px #163a2706;
+  margin-bottom: 30px;
+}
+h2 {
+  font-size: 22px;
+  letter-spacing: -0.75px;
+  margin: 0;
+}
+h2 span {
+  background: var(--soft);
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+#reset {
+  border: 1px solid var(--border);
+  font-size: 13px;
+  padding: 8px 12px;
+}
+#lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 29%;
+  gap: 3%;
+  align-items: center;
+}
+.plot svg {
+  display: block;
+  width: 100%;
+  max-height: 380px;
+}
+.grid {
+  stroke: var(--border);
+  stroke-dasharray: 4 4;
+  fill: none;
+}
+text {
+  text-anchor: middle;
+  fill: var(--muted);
+  font-size: 12px;
+}
+.fit {
+  stroke: var(--green);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.dash {
+  stroke: #ea8d39;
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+.plot small {
+  display: block;
+  text-align: center;
+  margin: 14px auto;
+  color: var(--green);
+  font-weight: 750;
+}
+em {
+  font-style: normal;
+  color: #c46719;
+}
+section {
+  background: var(--side);
+  padding: 22px;
+  border-radius: 15px;
+  font-size: 14px;
+  font-weight: 700;
+}
+output {
+  float: right;
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
+input[type="range"] {
+  width: 100%;
+  margin: 15px 0 22px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+.metric {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+strong {
+  display: block;
+  font-size: 29px;
+  color: var(--ink);
+  margin: 4px 0 12px;
+}
+.primary {
+  background: #08775c;
+  color: white;
+  justify-content: center;
+  padding: 12px 18px;
+}
+section button,
+.answer {
+  width: 100%;
+}
+footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+blockquote,
+pre {
+  background: var(--soft);
+  border-radius: 12px;
+  margin: 18px 0;
+  padding: 20px;
+  overflow: auto;
+  font: 22px Georgia;
+}
+pre {
+  background: #132924;
+  color: #c0f7db;
+  font: 15px/1.8 monospace;
+}
+.answer,
+dialog input {
+  border: 1px solid var(--border);
+  padding: 16px;
+  margin-top: 12px;
+  border-radius: 10px;
+  text-align: left;
+}
+dialog {
+  margin: auto;
+  color: inherit;
+  width: min(540px, 94%);
+  max-height: 80vh;
+}
+dialog::backdrop {
+  background: #071d1980;
+}
+dialog input {
+  width: 100%;
+  background: var(--bg);
+  margin-bottom: 20px;
+}
+dialog h3 {
+  margin: 0;
+}
+article {
+  overflow: auto;
+  max-height: 45vh;
+}
+.close {
+  display: none;
+  margin-left: auto;
+}
+@media (min-width: 851px) {
+  .collapsed aside {
+    display: none;
+  }
+  .collapsed #shell {
+    margin: 0;
+  }
+}
+@media (max-width: 1100px) {
+  #lab {
+    grid-template-columns: minmax(0, 1fr) 210px;
+  }
+  nav {
+    gap: 12px;
+  }
+  kbd {
+    display: none;
+  }
+}
+@media (max-width: 850px) {
+  aside {
+    display: none;
+  }
+  .open aside {
+    display: flex;
+    box-shadow: 0 0 0 100vw #061c1755;
+  }
+  .close {
+    display: flex;
+  }
+  #shell {
+    margin: 0;
+  }
+}
+@media (max-width: 680px) {
+  #lab {
+    display: block;
+  }
+  .mesh {
+    width: 29%;
+    top: 32px;
+    transform: none;
+  }
+  .hero {
+    padding: 28px 0 16px;
+  }
+  .hero p {
+    width: auto;
+    font-size: 15px;
+  }
+  .hero h5 {
+    font-size: 9px;
+    letter-spacing: 0.9px;
+  }
+  h1 {
+    width: 70%;
+    font-size: 31px;
+  }
+  .card {
+    padding: 16px;
+  }
+  nav {
+    justify-content: space-between;
+    gap: 2px;
+  }
+  nav button {
+    font-size: 12px;
+    flex-direction: column;
+    gap: 5px;
+  }
+  header span,
+  header > .lucide {
+    display: none;
+  }
+  header {
+    gap: 1px;
+  }
+  h2 {
+    font-size: 18px;
+  }
+  #reset {
+    padding: 7px;
+    gap: 3px;
+  }
+  .plot small {
+    font-size: 10px;
+  }
+  text {
+    font-size: 15px;
+  }
+  .card p {
+    font-size: 14px;
+  }
+}
+.brand {
+  min-height: 65px;
+  margin-bottom: 14px;
+}
+aside h3 {
+  margin-bottom: 13px;
+}
+aside progress {
+  margin-bottom: 12px;
+}
+#terms {
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+.curriculum {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  flex: 1;
+}
+.curriculum h5 {
+  margin: 21px 0 8px;
+  font-size: 10px;
+}
+.lesson {
+  width: 100%;
+  font-size: 13px;
+  padding: 10px 8px;
+}
+.lesson span {
+  flex-shrink: 0;
+}
+.reading {
+  margin: 0 0 24px;
+}
+.reading h5,
+.card h5,
+.panel > h5 {
+  color: var(--green);
+  font-size: 10px;
+}
+.reading p {
+  margin: 0 0 10px;
+}
+summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 750;
+  font-size: 14px;
+}
+details p {
+  padding-top: 10px;
+}
+#notes {
+  margin-top: 24px;
+  padding: 17px;
+  border-radius: 12px;
+  background: var(--side);
+}
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  padding: 15px;
+  margin: 12px 0;
+  font: inherit;
+  color: inherit;
+  background: var(--card);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+.hero h1 {
+  max-width: 72%;
+  font-size: clamp(30px, 3.35vw, 52px);
+}
+.hero {
+  padding: 30px 0 18px;
+}
+.hero h5 {
+  letter-spacing: 1px;
+}
+.metric strong {
+  font-size: clamp(17px, 1.55vw, 25px);
+}
+blockquote {
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+@media (max-width: 680px) {
+  .hero h5 {
+    max-width: 72%;
+  }
+  .hero h1 {
+    font-size: 27px;
+    overflow-wrap: anywhere;
+  }
+  .mesh {
+    top: 50px;
+  }
+  aside {
+    padding-bottom: 10px;
+  }
+  .panel h5 {
+    line-height: 1.7;
+  }
+}
+form input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  width: 100%;
+  margin: 16px 0;
+  padding: 14px;
+  border-radius: 10px;
+}
+blockquote {
+  font-size: 17px;
+}
+.katex-display {
+  margin: 0.4em 0;
+  min-width: max-content;
+}
+@media (max-width: 680px) {
+  blockquote {
+    padding: 10px;
+    font-size: 14px;
+  }
+}

@@ -53,6 +53,22 @@ try {
     p.on("pageerror", (e) => errors.push(e.message));
     p.setDefaultTimeout(5000);
     await p.goto("http://127.0.0.1:4175/");
+    await p.waitForSelector("#explore");
+    await p.evaluate(() => document.fonts.ready);
+    await p.screenshot({ path: "/tmp/home" + width + ".png", fullPage: true });
+    assert(
+      await p.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    await p.click("#explore");
+    for (let i = 0; i < 5; i++) {
+      await p.locator("[data-topic]").nth(i).click();
+      assert(await p.locator(".detail a").count());
+    }
+    await p.locator("[data-check]").nth(1).click();
+    assert((await p.textContent("[role=status]")).startsWith("Correct"));
+    await p.click("#resume");
     await p.waitForSelector("#lab");
     await p.screenshot({ path: "/tmp/strata" + width + ".png" });
     await p.click("#theme");
@@ -91,6 +107,10 @@ try {
       await p.getAttribute("progress", "value"),
       String(lessons.length),
     );
+    await p.goto("http://127.0.0.1:4175/#home");
+    assert.equal(await p.getAttribute("#resume", "href"), "#blocks/0");
+    await p.click("#resume");
+    await p.waitForSelector("#lab");
     assert.deepEqual(errors, []);
   }
 } finally {

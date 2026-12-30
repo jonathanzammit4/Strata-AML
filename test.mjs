@@ -54,7 +54,21 @@ try {
     p.setDefaultTimeout(5000);
     await p.goto("http://127.0.0.1:4175/");
     await p.waitForSelector("#explore");
+    assert(
+      !/[\u00e2\u00c3\u00c2\ufffd]|undefined/.test(
+        await p.locator("aside").textContent(),
+      ),
+    );
     await p.evaluate(() => document.fonts.ready);
+    assert.equal(await p.locator(".lesson").count(), lessons.length);
+    assert(
+      await p.evaluate(async () => {
+        const image = new Image();
+        image.src = document.querySelector("link[rel=icon]").href;
+        await image.decode();
+        return image.naturalWidth > 0;
+      }),
+    );
     await p.screenshot({ path: "/tmp/home" + width + ".png", fullPage: true });
     assert(
       await p.evaluate(

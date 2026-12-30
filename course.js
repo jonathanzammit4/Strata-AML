@@ -30,12 +30,12 @@ function unit(
     steps: [...steps, ...(old?.steps || [])],
     source,
     summary,
-    group: source.split(" · ")[0],
+    group: source.split(" - ")[0],
   });
 }
 unit(
   "learning",
-  "L1 · pp. 5–85",
+  "L1 - pp. 5-85",
   "How machines learn",
   "Explore how a model learns from examples and why a perfect training score can be misleading.",
   `Human processing filters sensory input through attention and memory. Mental models help us generalise. A learning algorithm instead fits a representation to data under an objective. Moravec’s paradox cautions against equating fluent output with human development or competence across tasks. Generated code still needs verification to avoid technical debt.
@@ -49,7 +49,7 @@ Select complexity|c* = argmin Eᵥₐₗ(c)|Pick the lowest validation error, th
 );
 unit(
   "strategy",
-  "L1 · pp. 86–132",
+  "L1 - pp. 86-132",
   "Choosing an approach",
   "Decide what a model can learn from labels, unlabelled examples, feedback or retrieved information.",
   `Supervised learning uses targets. Unsupervised learning discovers structure. Semi-supervised learning combines a small labelled set with unlabelled data. Self-supervision constructs targets from the input, such as a missing token. Reinforcement learning uses rewards for actions over time. RLHF applies human preferences, which can reward confident prose even when it is wrong.
@@ -63,7 +63,7 @@ Assess uncertainty|SE ≈ √(p̂(1−p̂)/n_test)|At 80% accuracy on 40 indepen
 );
 unit(
   "metrics",
-  "L2 · pp. 2–56",
+  "L2 - pp. 2-56",
   "Precision and recall",
   "Measure the cost of missed detections and false alarms as the decision threshold changes.",
   `Choose an evaluation metric according to who is harmed by errors. In the SODA example, altitude changes the apparent size of objects. Break results down by altitude to expose weaknesses hidden in the average. Compare models on the same held-out data.
@@ -78,7 +78,7 @@ Read the ROC point|FPR = FP/(TN+FP)|Two false alarms among six negatives give FP
 );
 unit(
   "quality",
-  "L2 · pp. 9–11, 57–67",
+  "L2 - pp. 9-11, 57-67",
   "Image quality and error",
   "See why equal pixel errors can have different perceptual effects.",
   `Full-reference methods compare with an original. Reduced-reference methods compare selected descriptors. No-reference methods estimate quality without an original. SSD, MSE and RMSE quantify pixel errors. SNR compares signal power to noise power. PSNR uses a peak value. SSIM compares local luminance, contrast and structure.
@@ -91,7 +91,7 @@ Convert to decibels|PSNR = 10 log₁₀(MAX² / MSE)|With MAX = 255 and MSE = 50
 );
 unit(
   "knn",
-  "L3 · pp. 5–21",
+  "L3 - pp. 5-21",
   "",
   "",
   `KNN stores examples and does its work at prediction time. Small k follows noise. Large k can blur boundaries. Use a majority vote for classification or average neighbours for regression. Scale numerical features using training statistics. One-hot encoding avoids imposing an order on nominal categories.
@@ -101,7 +101,7 @@ Euclidean distance measures straight-line separation. Manhattan sums absolute di
 );
 unit(
   "svm",
-  "L3 · pp. 22–32",
+  "L3 - pp. 22-32",
   "Support vector machines",
   "Find the widest gap between classes and identify the examples that constrain the boundary.",
   `A separating hyperplane divides feature space. Support vectors determine the margin. A soft margin allows violations. Larger C penalises these more heavily. Standardise features before tuning. A kernel computes similarity in a transformed space without explicitly constructing every transformed coordinate.
@@ -115,7 +115,7 @@ Compare similarities|K(x,z) = exp(−γ‖x−z‖²)|At distance 2, γ = 1 give
 );
 unit(
   "pca",
-  "L3 · pp. 33–63",
+  "L3 - pp. 33-63",
   "Feature selection & PCA",
   "Rotate an axis through a cloud of points to see which direction preserves the most variation.",
   `Irrelevant and redundant features can swamp distances. Filters use scores such as Pearson correlation or mutual information. Wrappers retrain models on candidate subsets, for example by greedy forward selection. Embedded approaches include LASSO. Selection keeps columns. Extraction creates new coordinates.
@@ -129,7 +129,7 @@ Maximise projected variance|S = (Xᶜ)ᵀXᶜ/(n−1)  ·  Su = λu|Maximising u
 );
 unit(
   "linear",
-  "L4–5 · pp. 12–51",
+  "L4-5 - pp. 12-51",
   "",
   "",
   `Pearson’s r divides covariance by the product of standard deviations and measures linear association. A zero value can hide a curved relationship. A least squares line minimises squared vertical residuals. The slides use m and b for slope and intercept.
@@ -140,7 +140,7 @@ Correlation does not establish cause. In Simpson’s paradox, an association can
 );
 unit(
   "multiple",
-  "L4–5 · pp. 52–58, 103–110",
+  "L4-5 - pp. 52-58, 103-110",
   "Multiple regression",
   "Separate the contribution of each predictor and explore what happens when coefficients are penalised.",
   `Multiple linear regression fits a plane or hyperplane. Each coefficient describes a change holding other predictors fixed. Strong collinearity can make individual coefficients unstable. Training error alone cannot diagnose generalisation.
@@ -153,7 +153,7 @@ Add shrinkage|β̂ = (XᵀX + λI)⁻¹XᵀY|Here X and Y are centred and the in
 );
 unit(
   "descent",
-  "L4–5 · pp. 59–74",
+  "L4-5 - pp. 59-74",
   "",
   "",
   `A point on the loss surface represents one setting of the parameters. Its height is the cost. The lecture update P ← P − α dc/dP moves against the slope. For a fitted line, update the slope and intercept together using derivatives calculated at the same old values.
@@ -163,7 +163,7 @@ Batch gradient descent uses all observations per update. Stochastic gradient des
 );
 unit(
   "logistic",
-  "L4–5 · pp. 75–102",
+  "L4-5 - pp. 75-102",
   "",
   "",
   `For dichotomous outcomes, model the conditional probability of a positive label. Introduce x₀ = 1 so the intercept w₀ belongs in wᵀx. The log odds are linear in the chosen features. Adding a squared feature can curve the decision boundary in the original coordinates.
@@ -173,7 +173,7 @@ A coefficient changes odds multiplicatively. Fit weights by minimising cross-ent
 );
 unit(
   "means",
-  "L6 · k-Means pp. 3–15",
+  "L6 - k-Means pp. 3-15",
   "k-Means clustering",
   "Alternate assignment and averaging to discover groups without class labels.",
   `Partition points into k nonempty subsets Sⱼ with centroids μⱼ. Lloyd’s algorithm assigns each point to the nearest centre, then replaces each centre by the mean of its members. Each stage cannot increase the squared objective. Different starts can converge to different local solutions.
@@ -189,7 +189,7 @@ Check the objective|SSE = Σⱼ Σₓ∈Sⱼ ‖x−μⱼ‖²|For points 4 and 
 );
 unit(
   "density",
-  "L6 · DBSCAN pp. 3–26",
+  "L6 - DBSCAN pp. 3-26",
   "DBSCAN",
   "Discover dense regions, border points and isolated observations without setting a cluster count.",
   `Density-Based Spatial Clustering of Applications with Noise uses a radius ε and min_pts including the query point itself. A core point can expand a cluster. A non-core neighbour can join as a border point. Remaining observations are noise.
@@ -203,7 +203,7 @@ Identify noise|cluster = {0, 1, 2}|Point 5 lies outside every core neighbourhood
 );
 unit(
   "tree",
-  "L7 · pp. 3–35",
+  "L7 - pp. 3-35",
   "Hierarchical clustering",
   "Read a dendrogram and change the rule used to merge groups.",
   `Agglomerative clustering starts with singleton clusters and merges the closest pair repeatedly. A distance matrix stores pairwise dissimilarities. Euclidean distance measures straight-line length, Manhattan sums absolute differences and Hamming counts mismatched positions, such as humid versus dry.
@@ -216,7 +216,7 @@ Cut the tree|groups = leaves − merges below or at cut|At 4.2 single linkage gi
 );
 unit(
   "neuron",
-  "L8 · pp. 3–47",
+  "L8 - pp. 3-47",
   "Neural networks",
   "Build a non-linear classifier from simple weighted sums.",
   `A perceptron thresholds a weighted sum. Its decision boundary is linear, so one perceptron cannot separate XOR. Combining hidden units with non-linear activations allows more complex regions. Sigmoid squashes to (0,1), tanh to (−1,1) and ReLU retains positive inputs.
@@ -230,7 +230,7 @@ Decode the difference|ŷ = 1[h₁−h₂ ≥ 0.5]|The outputs in binary order ar
 );
 unit(
   "rnn",
-  "L8 · pp. 48–83",
+  "L8 - pp. 48-83",
   "Recurrent networks",
   "Follow a signal through time and see why distant context can fade.",
   `An Elman RNN shares weights across time. Unrolling displays a copy of the same computation at each position. Backpropagation through time sums contributions to shared parameters. Repeated Jacobian products can shrink or explode.
@@ -244,7 +244,7 @@ Compute cross-entropy|Lₜ = −Σⱼ yₜⱼ log ŷₜⱼ|If the second token i
 );
 unit(
   "lstm",
-  "L8 · pp. 84–103",
+  "L8 - pp. 84-103",
   "Long short-term memory",
   "Control what a memory cell keeps, writes and reveals.",
   `Long short-term memory (LSTM) adds a context vector cₜ alongside the hidden state hₜ. Sigmoid masks act coordinate by coordinate. The forget gate scales existing memory. The add gate selects candidate information. The output gate controls exposure.
@@ -257,7 +257,7 @@ Update and expose|cₜ = kₜ + jₜ, hₜ = oₜ ⊙ tanh(cₜ)|With oₜ = σ(
 );
 unit(
   "attention",
-  "L9 · pp. 18–73",
+  "L9 - pp. 18-73",
   "Self-attention",
   "Calculate which earlier words contribute to a contextual representation.",
   `A static word embedding gives a word the same vector across contexts. Self-attention produces contextual embeddings by mixing representations from the same sequence. Queries describe what a position seeks, keys describe what each position offers and values carry the information to combine.
@@ -270,7 +270,7 @@ Mix values|aᵢ = Σⱼ≤ᵢ αᵢⱼvⱼ|The weighted sum is 0.090 + 1.995 + 0
 );
 unit(
   "blocks",
-  "L9 · pp. 74–96",
+  "L9 - pp. 74-96",
   "Transformer blocks",
   "Trace a sequence from token embeddings through attention heads to a next-token distribution.",
   `Token embeddings E combine with position information. Multiple heads learn separate projections and can capture different relationships. Concatenate their results and project to model width. A position-wise feedforward network transforms each position with shared parameters.

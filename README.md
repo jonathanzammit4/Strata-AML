@@ -49,7 +49,7 @@ Connect the GitHub repository in Workers & Pages, select main, set NODE_VERSION 
 
 ### Add a lecture
 
-1. Copy a complete unit call in course.js. Use a unique URL-safe ID and a reference like L10 · pp. 1–12. The reference before the middle dot identifies the group. Add its heading to the sidebar map in main.js.
+1. Copy a complete unit call in course.js. Use a unique URL-safe ID and a reference like L10 - pp. 1–12. The reference before the first spaced hyphen identifies the group. Add its heading to the sidebar map in main.js.
 2. Keep the summary in paragraphs separated by newlines. The first is visible immediately. Practice uses lab title, instruction and interpretation separated by vertical bars. Each maths line contains title, plain formula and explanation. The quiz has prompt, three choices, zero-based correct index and explanation. Avoid literal vertical bars in these fields.
 3. Add matching TeX rows under the id in equations.js in step order, a calculation in practice.js and runnable Python in examples.js. Extend the glossary in course.js.
 4. In experiments.js add slider specifications (label, minimum, maximum, increment, initial value) and a plot branch returning SVG markup, metric label and metric value. Use the existing coordinate system of 520 by 290.
